@@ -1,3 +1,4 @@
+echo on
 @if "%1" == "" (
     @echo.
     @echo Error: Please pass your compiler type -mingw or -msvc as the first argument.
@@ -114,7 +115,7 @@ cd wxWidgets/build/msw
             call "C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvars64.bat"
         )
     )
-    nmake /f makefile.vc BUILD=release SHARED=0 UNICODE=1 TARGET_CPU=X64 RUNTIME_LIBS=static
+    nmake /f makefile.vc BUILD=release SHARED=0 UNICODE=1 TARGET_CPU=arm64 RUNTIME_LIBS=static
 
     :msvc_64_end
 
@@ -134,7 +135,7 @@ cd wxWidgets/build/msw
             call "C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvars32.bat"
         )
     )
-    nmake /f makefile.vc BUILD=release SHARED=0 UNICODE=1 TARGET_CPU=X86 RUNTIME_LIBS=static
+    nmake /f makefile.vc BUILD=release SHARED=0 UNICODE=1 TARGET_CPU=arm64 RUNTIME_LIBS=static
 
     :msvc_32_end
 
